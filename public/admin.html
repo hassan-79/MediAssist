@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | MediAssist</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="bg-gradient-animated"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">
+      <i class="fas fa-shield-alt text-accent"></i> MediAssist <span style="font-size:12px; padding:4px 8px; background:var(--danger); border-radius:12px; font-weight:700; color:white; margin-left:8px">ADMIN</span>
+    </a>
+    <ul class="navbar-nav">
+      <li>
+        <button class="btn btn-outline btn-sm theme-toggle flex items-center justify-center p-0 w-9 h-9 border-none rounded-full" title="Toggle Theme" style="border:none; border-radius:50%; width:36px; height:36px; padding:0">
+          <i class="fas fa-sun"></i>
+        </button>
+      </li>
+      <li>
+        <div class="nav-user" style="border-color:var(--danger)">
+          <div class="nav-user-avatar" id="admin-avatar" style="background:var(--danger)">A</div>
+          <span class="nav-user-name" id="admin-name">Admin</span>
+          <button class="btn btn-outline btn-sm" id="btn-admin-logout" style="margin-left:8px; border:none; color:var(--danger)"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-inventory"><i class="fas fa-boxes"></i> Inventory</button>
+      <button class="tab-btn" data-tab="tab-requests"><i class="fas fa-calendar-check"></i> Appointment Requests</button>
+      <button class="tab-btn" data-tab="tab-analytics"><i class="fas fa-chart-line"></i> Analytics</button>
+    </div>
+
+    <!-- Inventory Tab -->
+    <div class="tab-pane active" id="tab-inventory">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-pills"></i></div>
+          <div>
+            <div class="stat-value" id="stat-total-medicines">0</div>
+            <div class="stat-label">Total Medicines</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+          <div>
+            <div class="stat-value" id="stat-low-stock">0</div>
+            <div class="stat-label">Low Stock Alerts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card dashboard-full">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-boxes"></i> Inventory Management</h2>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+            <div style="position:relative">
+              <i class="fas fa-search" style="position:absolute; left:12px; top:14px; color:var(--text-muted)"></i>
+              <input type="text" id="inventory-search" class="form-input" style="padding-left:36px; min-width:240px" placeholder="Search medicines...">
+            </div>
+            <button class="btn btn-primary" id="btn-add-medicine">
+              <i class="fas fa-plus"></i> Add New
+            </button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicine Name</th>
+                <th>Category</th>
+                <th>Symptoms Treated</th>
+                <th>Stock</th>
+                <th>Price</th>
+                <th>Flags</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body">
+              <tr><td colspan="7" style="text-align:center"><div class="spinner spinner-inline"></div> Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointments Tab -->
+    <div class="tab-pane" id="tab-requests">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon yellow"><i class="fas fa-clock"></i></div>
+          <div>
+            <div class="stat-value" id="stat-pending">0</div>
+            <div class="stat-label">Pending Requests</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-calendar-check"></i></div>
+          <div>
+            <div class="stat-value" id="stat-appointments">0</div>
+            <div class="stat-label">Total Appointments</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card dashboard-full">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Appointment Requests</h2>
+        </div>
+        <div id="admin-appointments-container" style="display:flex; flex-direction:column; gap:16px">
+          <div style="text-align:center; padding:32px"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Tab -->
+    <div class="tab-pane" id="tab-analytics">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-users-medical"></i></div>
+          <div>
+            <div class="stat-value" id="stat-consultations">0</div>
+            <div class="stat-label">Total Consultations</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="glass-card">
+          <h2 class="section-title" style="font-size:16px; margin-bottom:16px"><i class="fas fa-chart-bar"></i> Most Requested Medicines</h2>
+          <div class="chart-container">
+            <canvas id="chart-top-medicines"></canvas>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h2 class="section-title" style="font-size:16px; margin-bottom:16px"><i class="fas fa-chart-line"></i> Appointments (Last 7 Days)</h2>
+          <div class="chart-container">
+            <canvas id="chart-daily-appointments"></canvas>
+          </div>
+        </div>
+        <div class="glass-card dashboard-full">
+          <h2 class="section-title" style="font-size:16px; margin-bottom:16px"><i class="fas fa-layer-group"></i> Current Stock Levels</h2>
+          <div class="chart-container" style="height: 400px">
+            <canvas id="chart-stock-levels"></canvas>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h2 class="section-title" style="font-size:16px; margin-bottom:16px"><i class="fas fa-chart-pie"></i> Appointment Status</h2>
+          <div class="chart-container">
+            <canvas id="chart-status"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Medicine Modal -->
+  <div class="modal-overlay" id="medicine-modal">
+    <div class="modal" style="max-width: 600px">
+      <div class="modal-header">
+        <h2 class="modal-title" id="medicine-modal-title">Add New Medicine</h2>
+        <button class="modal-close" id="close-medicine-modal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="medicine-form">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+          <div class="form-group">
+            <label class="form-label" for="med-name">Medicine Name</label>
+            <input type="text" class="form-input" id="med-name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="med-category">Category</label>
+            <input type="text" class="form-input" id="med-category" placeholder="E.g., Painkiller" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="med-symptoms">Symptoms Treated (Comma separated)</label>
+          <input type="text" class="form-input" id="med-symptoms" placeholder="fever, headache, cold" required>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px">
+          <div class="form-group">
+            <label class="form-label" for="med-stock">Stock Qty</label>
+            <input type="number" class="form-input" id="med-stock" min="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="med-price">Price ($)</label>
+            <input type="number" class="form-input" id="med-price" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="med-min-age">Min Age</label>
+            <input type="number" class="form-input" id="med-min-age" min="0" value="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="med-instructions">Instructions</label>
+          <textarea class="form-textarea" id="med-instructions" style="min-height:60px"></textarea>
+        </div>
+        <div class="form-group" style="display:flex; gap:24px">
+          <label class="checkbox-label" style="border:none; padding:0">
+            <input type="checkbox" id="med-prescription"> <span><i class="fas fa-file-prescription text-warning"></i> Prescription Required</span>
+          </label>
+          <label class="checkbox-label" style="border:none; padding:0">
+            <input type="checkbox" id="med-critical"> <span><i class="fas fa-exclamation-circle text-danger"></i> Critical Condition Flag</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px">
+          <i class="fas fa-save"></i> Save Medicine
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

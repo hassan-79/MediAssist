@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediAssist - Smart Medical Store System. Get AI-powered medicine suggestions based on your symptoms.">
+  <title>MediAssist - Smart Medical Store System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="bg-gradient-animated"></div>
+  <button class="btn btn-outline btn-sm theme-toggle" title="Toggle Theme" style="position:fixed; top:20px; right:20px; z-index:100; border-radius:50%; width:44px; height:44px; padding:0; font-size:20px"><i class="fas fa-sun"></i></button>
+
+  <div class="auth-container">
+    <div class="auth-card glass-card" style="padding: 40px">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <i class="fas fa-hospital-alt"></i>
+        <h1>MediAssist</h1>
+        <p>Smart Medical Store System</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login" id="tab-login">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <button class="auth-tab" data-tab="register" id="tab-register">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" class="form-input" id="login-email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top: 8px">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--text-muted)">
+          Demo: <strong>admin@medistore.com</strong> / <strong>admin123</strong>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="register-name">Full Name</label>
+          <input type="text" class="form-input" id="register-name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="register-email">Email Address</label>
+          <input type="email" class="form-input" id="register-email" placeholder="you@example.com" required>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div class="form-group">
+            <label class="form-label" for="register-password">Password</label>
+            <input type="password" class="form-input" id="register-password" placeholder="••••••••" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-confirm-password">Confirm</label>
+            <input type="password" class="form-input" id="register-confirm-password" placeholder="••••••••" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="register-age">Age</label>
+          <input type="number" class="form-input" id="register-age" placeholder="25" min="1" max="120" value="25">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chronic Conditions (Optional)</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="chronic" value="Diabetes"> <span>Diabetes</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="chronic" value="Hypertension"> <span>Hypertension</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="chronic" value="Asthma"> <span>Asthma</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-accent btn-lg" style="width:100%; margin-top: 8px">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
